@@ -1,0 +1,63 @@
+Project Report: Simple To-Do List Manager
+
+1. Introduction and Objective
+
+This report details the design and implementation of the Simple To-Do List Manager, a command-line application built using fundamental Python concepts. The primary objective of this project was to provide a practical demonstration of core Python syntax and structures, including data storage, function creation, iterative programming, and user input handling, while creating a functional and useful utility.
+
+2. Technical Design and Implementation
+
+The application is structured around a simple, centralized data model and a menu-driven interface.
+
+Data Structure (Core Concept: List of Dictionaries)
+
+The backbone of the application is the global variable tasks. Instead of using a simple list of strings, I chose a list of dictionaries for robust data management:
+
+List (tasks): Stores the entire collection of to-do items. This demonstrates how to manage multiple items in sequence.
+
+Dictionary (Individual Task): Each item in the list is a dictionary with two keys:
+
+"description": A string holding the task text.
+
+"done": A boolean (True or False) representing the task's completion status. This allows the program to track state, a crucial programming concept.
+
+Modular Functions (Core Concept: Functions)
+
+The logic is broken down into three main functions to ensure the code is clean, reusable, and easy to read:
+
+add_task(description): Appends a new dictionary to the global tasks list, always setting the initial status to {"done": False}.
+
+view_tasks(): Iterates over the tasks list using a for loop combined with enumerate() to display the task index (number) and its status (✅ DONE or ⏳ PENDING).
+
+mark_task_done(task_number): Takes a user-provided number, converts it to a zero-based index, and modifies the tasks[index]["done"] key to True.
+
+User Interface and Control Flow (Core Concepts: Loops and Conditionals)
+
+The application uses the main_menu() function to control the program's execution:
+
+while True loop: Keeps the program running indefinitely until the user explicitly chooses the "Quit" option. This demonstrates continuous program execution.
+
+if/elif/else statements: Used to read the user's menu choice and direct the program's execution to the correct function (e.g., if the user enters '1', the add_task logic is executed).
+
+3. Learning and Reflection
+
+Concepts Applied and Reinforced
+
+This project provided a clear opportunity to apply and solidify understanding of the following foundational Python concepts:
+
+Data Type Management: The use of lists, dictionaries, strings, and booleans together in a single structure.
+
+Error Handling (Basic): Implementing a try...except block in the menu (under option 3) to gracefully catch ValueError if the user enters text instead of a number for the task index.
+
+Indexing vs. Display: Understanding the need to translate the user-friendly, one-based numbering (e.g., Task 1, Task 2) to Python's zero-based list indexing (0, 1, 2).
+
+Potential Future Improvements
+
+While the current objective was met, the following features would be necessary for a real-world application:
+
+Persistence: Currently, all tasks are lost when the program closes. Future development should include saving and loading the tasks data to a file (like a JSON or simple text file).
+
+Deletion/Editing: Adding options to remove tasks from the list or modify their description after they have been entered.
+
+Input Validation: Adding more robust checks to ensure user input is always in the expected format.
+
+This project successfully achieved its goal of creating a functional utility while reinforcing essential Python programming fundamentals.
